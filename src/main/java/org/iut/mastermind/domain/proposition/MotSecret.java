@@ -10,7 +10,7 @@ public class MotSecret {
     // on retourne le résultat de la comparaison
     // du mot proposé avec le mot secret
     public Reponse compareProposition(String essai) {
-        Reponse reponse = new Reponse(motSecret);
+        var reponse = new Reponse(motSecret);
         reponse.compare(essai);
         return reponse;
     }

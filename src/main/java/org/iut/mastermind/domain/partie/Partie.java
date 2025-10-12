@@ -27,12 +27,12 @@ public class Partie {
 
     // getter joueur
     public Joueur getJoueur() {
-        return this.joueur;
+        return joueur;
     }
 
     // getter nombre d'essais
     public int getNbEssais() {
-        return this.nbEssais;
+        return nbEssais;
     }
 
     // getter mot à deviner

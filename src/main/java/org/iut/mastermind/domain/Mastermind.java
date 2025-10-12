@@ -26,8 +26,8 @@ public class Mastermind {
     public boolean nouvellePartie(Joueur joueur) {
         Optional<Partie> optionalPartie = partieRepository.getPartieEnregistree(joueur);
         if(isJeuEnCours(optionalPartie)) return false;
-        Partie p = Partie.nouvelle(joueur,serviceTirageMot.tirageMotAleatoire());
-        partieRepository.create(p);
+        var partie = Partie.nouvelle(joueur,serviceTirageMot.tirageMotAleatoire());
+        partieRepository.create(partie);
         return true;
     }
 
@@ -46,7 +46,7 @@ public class Mastermind {
     // on met à jour la bd pour la partie
     // on retourne le résulat de la partie
     private ResultatPartie calculeResultat(Partie partie, String motPropose) {
-        Reponse reponse = partie.tourDeJeu(motPropose);
+        var reponse = partie.tourDeJeu(motPropose);
         partieRepository.update(partie);
         if(partie.isTerminee()){
             return ResultatPartie.ERROR;

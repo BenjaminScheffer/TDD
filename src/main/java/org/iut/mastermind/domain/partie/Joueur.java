@@ -12,8 +12,8 @@ public record Joueur(String nom) {
     public boolean equals(Object o) {
         if(this == o) return true;
         if(o == null || getClass() != o.getClass()) return false;
-        var object = (Joueur)o;
-        return object.nom.equalsIgnoreCase(this.nom);
+        var joueur = (Joueur)o;
+        return joueur.nom.equalsIgnoreCase(this.nom);
     }
 
     @Override

@@ -1,8 +1,10 @@
 package org.iut.mastermind.domain.proposition;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.IntStream;
 
 public class Reponse {
     private final String motSecret;
@@ -20,11 +22,9 @@ public class Reponse {
     // on construit le résultat en analysant chaque lettre
     // du mot proposé
     public void compare(String essai) {
-        char [] chars = essai.toCharArray();
-        for(int position = 0; position < chars.length; position++) {
-            Lettre lettre = this.evaluationCaractere(chars[position],position);
-            resultat.addLast(lettre);
-        }
+        IntStream.range(0, essai.length())
+                .mapToObj(i -> this.evaluationCaractere(essai.charAt(i), i))
+                .forEach(resultat::addLast);
     }
 
     // vrai si toutes les lettres sont placées
